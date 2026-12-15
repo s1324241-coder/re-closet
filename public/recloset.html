@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2ea">
+  <meta name="description" content="手持ちの服から、今日のちょうどいいコーデを見つけるAIクローゼット。">
+  <title>Re:Closet — 服はあるのに、着る服がない。</title>
+  <link rel="stylesheet" href="/recloset.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="side-nav" aria-label="メインメニュー">
+      <a class="brand" href="#home" data-view="home" aria-label="Re:Closet ホーム">
+        <span class="brand-mark" aria-hidden="true">R<span>:</span></span>
+        <span class="brand-word">Re:Closet<small>YOUR WARDROBE, REIMAGINED</small></span>
+      </a>
+      <p class="nav-caption">MENU</p>
+      <nav class="nav-links">
+        <button class="nav-link is-active" type="button" data-view="home"><span class="nav-icon" aria-hidden="true">⌂</span>ホーム</button>
+        <button class="nav-link" type="button" data-view="closet"><span class="nav-icon" aria-hidden="true">▦</span>クローゼット</button>
+        <button class="nav-link" type="button" data-view="stylist"><span class="nav-icon" aria-hidden="true">✳</span>コーデをつくる</button>
+        <button class="nav-link" type="button" data-view="favorites"><span class="nav-icon" aria-hidden="true">♡</span>お気に入り</button>
+      </nav>
+      <div class="side-note">
+        <span class="note-rule"></span>
+        <p>服はあるのに、<br>着る服がない。</p>
+        <small>その悩みを、手持ちの服から。</small>
+      </div>
+      <button class="profile-button" id="dataSettingsButton" type="button">
+        <span class="profile-avatar">R</span><span><b>マイクローゼット</b><small id="sideItemCount">服を読み込み中</small></span><span class="more-dots">···</span>
+      </button>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <a class="brand mobile-brand" href="#home" data-view="home">
+          <span class="brand-mark" aria-hidden="true">R<span>:</span></span>
+          <span class="brand-word">Re:Closet</span>
+        </a>
+        <div class="breadcrumb"><span>MY SPACE</span><i aria-hidden="true">/</i><b id="currentSectionName">ホーム</b></div>
+        <div class="topbar-actions">
+          <span class="ai-status" id="aiStatus"><i></i><span>AIを確認中</span></span>
+          <button class="icon-button settings-trigger" id="topSettingsButton" type="button" aria-label="データ設定">⚙</button>
+        </div>
+      </header>
+
+      <main id="mainContent">
+        <section class="view is-visible" id="view-home" aria-labelledby="homeTitle">
+          <div class="welcome-row">
+            <div><p class="eyebrow">YOUR PERSONAL STYLE JOURNAL <span id="todayLabel"></span></p><h1 id="homeTitle">おはようございます。</h1><p class="intro-copy">今日の服、クローゼットと相談してみませんか。</p></div>
+            <button class="text-link desktop-add" type="button" data-action="add-item">＋ 服を登録する</button>
+          </div>
+
+          <section class="hero-panel" aria-label="Re:Closet の紹介">
+            <div class="hero-copy">
+              <p class="hero-kicker">A BETTER WAY TO GET DRESSED</p>
+              <h2>手持ちの服から、<br>今日の「好き」を見つけよう。</h2>
+              <p>買い足す前に、組み合わせてみる。<br>あなたのクローゼットを、スタイリストに。</p>
+              <button class="button button-light" type="button" data-view="stylist">今日のコーデを考える <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="hero-photo" role="img" aria-label="服を組み合わせたスタイリングのイメージ">
+              <img src="https://images.pexels.com/photos/8408556/pexels-photo-8408556.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="白い背景に置かれたシャツ、デニム、ブーツ" loading="eager">
+              <span class="photo-caption">A LITTLE MORE YOU, EVERY DAY</span>
+            </div>
+            <span class="hero-index">01 <i>/</i> 04</span>
+          </section>
+
+          <div class="section-heading home-heading">
+            <div><p class="eyebrow">CURATED FOR YOU</p><h2>今日のクローゼット</h2></div>
+            <button class="text-link" type="button" data-view="closet">すべて見る <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="closet-summary-row">
+            <div class="summary-count"><strong id="homeItemCount">—</strong><span>着の服が<br>クローゼットに</span></div>
+            <div class="summary-divider"></div>
+            <div class="summary-copy"><p>いつもの服も、組み合わせを変えれば新しい一着に。</p><button class="inline-arrow" type="button" data-view="closet">服を見てみる <span>↗</span></button></div>
+            <div class="summary-thumbnails" id="homeThumbnails" aria-label="登録した服の一部"></div>
+          </div>
+
+          <div class="section-heading recent-heading">
+            <div><p class="eyebrow">A NOTE FROM YOUR STYLIST</p><h2>今日のおすすめ</h2></div>
+            <span class="weather-hint">天気と気温を設定して、ぴったりの提案を。</span>
+          </div>
+          <div class="daily-card" id="dailyCard"></div>
+          <p class="photo-credit">Demo photos: <a href="https://www.pexels.com/photo/clothes-and-a-boot-on-white-surface-8408556/" target="_blank" rel="noreferrer">Sarah Dorweiler / Pexels</a></p>
+        </section>
+
+        <section class="view" id="view-closet" aria-labelledby="closetTitle" hidden>
+          <div class="page-title-row">
+            <div><p class="eyebrow">EVERY PIECE HAS A STORY</p><h1 id="closetTitle">マイクローゼット<span id="closetHeadingCount"></span></h1><p class="intro-copy">持っている服を知ることから、着こなしが変わります。</p></div>
+            <button class="button button-dark" type="button" data-action="add-item">＋ 服を登録</button>
+          </div>
+          <div class="closet-toolbar">
+            <div class="filter-tabs" role="group" aria-label="服の種類で絞り込み">
+              <button type="button" class="filter-chip is-selected" data-category="all">すべて</button>
+              <button type="button" class="filter-chip" data-category="tops">トップス</button>
+              <button type="button" class="filter-chip" data-category="bottoms">ボトムス</button>
+              <button type="button" class="filter-chip" data-category="outerwear">アウター</button>
+              <button type="button" class="filter-chip" data-category="onepiece">ワンピース</button>
+              <button type="button" class="filter-chip" data-category="shoes">シューズ</button>
+              <button type="button" class="filter-chip" data-category="bag">バッグ</button>
+              <button type="button" class="filter-chip" data-category="accessories">小物</button>
+            </div>
+            <label class="search-field"><span aria-hidden="true">⌕</span><input id="closetSearch" type="search" placeholder="服を検索" aria-label="服を検索"></label>
+          </div>
+          <div class="item-grid" id="closetGrid"></div>
+          <div class="empty-state" id="closetEmpty" hidden><span class="empty-mark">＋</span><h2>最初の一着を登録しましょう</h2><p>写真からも、商品名からも登録できます。</p><button class="button button-dark" type="button" data-action="add-item">服を登録する</button></div>
+          <p class="photo-credit">サンプル写真: <a href="https://www.pexels.com/photo/flat-lay-of-clothing-and-accessories-3927390/" target="_blank" rel="noreferrer">cottonbro studio</a> · <a href="https://www.pexels.com/photo/flat-lay-of-clothes-3998646/" target="_blank" rel="noreferrer">Hana Brannigan</a> · <a href="https://www.pexels.com/photo/set-of-clothes-on-white-fabric-14577586/" target="_blank" rel="noreferrer">Pegah Sharifi</a></p>
+        </section>
+
+        <section class="view" id="view-stylist" aria-labelledby="stylistTitle" hidden>
+          <div class="page-title-row stylist-page-title">
+            <div><p class="eyebrow">LET’S FIND YOUR LOOK</p><h1 id="stylistTitle">コーデをつくる</h1><p class="intro-copy">日数と基準アイテムを選ぶか、クローゼット全体から組み合わせます。</p></div>
+            <span class="stylist-stamp" aria-hidden="true">STYLE<br>NOTE <b>01</b></span>
+          </div>
+          <div class="stylist-layout">
+            <form class="stylist-form" id="stylistForm">
+              <div class="form-section-heading"><span>01</span><div><b>提案する日数</b><small>1日分から7日分まで選べます。</small></div></div>
+              <label class="field-label" for="daysCount">何日分のコーデ？<select id="daysCount" class="field-control"><option value="1">1日分</option><option value="2">2日分</option><option value="3" selected>3日分</option><option value="4">4日分</option><option value="5">5日分</option><option value="6">6日分</option><option value="7">7日分</option></select></label>
+
+              <div class="form-section-heading form-section-spaced"><span>02</span><div><b>基準にするアイテム <i>OPTIONAL</i></b><small>選んだ1点をすべてのコーデに取り入れます。指定なしでも作成できます。</small></div></div>
+              <div class="anchor-item-options" id="anchorItemOptions" role="radiogroup" aria-label="基準にするアイテム"></div>
+              <p class="anchor-item-help">指定しない場合は、クローゼット全体から組み合わせます。</p>
+
+              <div class="form-section-heading form-section-spaced"><span>03</span><div><b>予定・シーン</b><small>提案するコーデに共通するシーンを選んでください。</small></div></div>
+              <label class="field-label" for="occasionSelect">行く場所・シーン</label>
+              <select id="occasionSelect" class="field-control">
+                <option value="通勤">通勤・オフィス</option><option value="カフェ">カフェ・街歩き</option><option value="休日">休日のおでかけ</option><option value="デート">デート</option><option value="学校">学校</option><option value="その他">その他</option>
+              </select>
+              <div class="form-section-heading form-section-spaced"><span>04</span><div><b>天気・気温</b><small>各日のコーデに共通する条件です。</small></div></div>
+              <div class="field-row">
+                <label class="field-label field-grow" for="weatherSelect">天気<select id="weatherSelect" class="field-control"><option>晴れ</option><option>くもり</option><option>雨</option><option>雪</option></select></label>
+                <label class="field-label temperature-field" for="temperatureInput">気温<input id="temperatureInput" class="field-control" type="number" min="-10" max="45" value="18"><span class="unit">℃</span></label>
+              </div>
+              <div class="form-section-heading form-section-spaced"><span>05</span><div><b>なりたい雰囲気 <i>OPTIONAL</i></b><small>気分に近いものを選んでください。</small></div></div>
+              <div class="mood-options" role="group" aria-label="コーデの雰囲気">
+                <button type="button" class="mood-chip is-selected" data-style="自然体">自然体</button><button type="button" class="mood-chip" data-style="きれいめ">きれいめ</button><button type="button" class="mood-chip" data-style="カジュアル">カジュアル</button><button type="button" class="mood-chip" data-style="華やか">華やか</button>
+              </div>
+              <button class="button button-dark generate-button" type="submit"><span>クローゼットから提案してもらう</span><b aria-hidden="true">↗</b></button>
+              <p class="form-footnote">コーデに使うアイテムをカテゴリ別に表示します。</p>
+            </form>
+            <aside class="stylist-aside">
+              <div class="stylist-note-image"><img src="https://images.pexels.com/photos/3927390/pexels-photo-3927390.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="コーディネートに使う服と小物" loading="lazy"><span>WARDROBE NOTES<br>VOL. 01</span></div>
+              <p class="aside-caption">“Style is a way to say<br>who you are.”</p>
+              <p class="aside-byline">— without having to speak.</p>
+            </aside>
+          </div>
+          <section class="results-section" id="resultsSection" hidden>
+            <div class="section-heading results-heading"><div><p class="eyebrow">YOUR DAILY LOOKS</p><h2 id="resultsTitle">コーデ提案</h2></div><span class="result-context" id="resultContext"></span></div>
+            <div class="outfit-grid" id="outfitResults"></div>
+          </section>
+          <div class="results-empty" id="stylistEmpty" hidden><span>服がもう少し必要です</span><p>コーデを提案するには、クローゼットに3着以上登録してください。</p><button class="text-link" type="button" data-action="add-item">＋ 服を登録する</button></div>
+        </section>
+
+        <section class="view" id="view-favorites" aria-labelledby="favoritesTitle" hidden>
+          <div class="page-title-row">
+            <div><p class="eyebrow">YOUR SAVED LOOKS</p><h1 id="favoritesTitle">お気に入り</h1><p class="intro-copy">また着たいコーデを、ここに集めて。</p></div>
+            <span class="favorite-count" id="favoriteCount">0 LOOKS</span>
+          </div>
+          <div class="outfit-grid favorite-grid" id="favoriteGrid"></div>
+          <div class="empty-state favorite-empty" id="favoritesEmpty" hidden><span class="empty-mark">♡</span><h2>お気に入りはまだありません</h2><p>コーデ提案から、あとで着たいスタイルを保存できます。</p><button class="button button-dark" type="button" data-view="stylist">コーデをつくる</button></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="メインメニュー">
+    <button type="button" data-view="home" class="is-active"><span aria-hidden="true">⌂</span><small>ホーム</small></button>
+    <button type="button" data-view="closet"><span aria-hidden="true">▦</span><small>クローゼット</small></button>
+    <button type="button" data-view="stylist"><span class="nav-add-mark" aria-hidden="true">✳</span><small>コーデ</small></button>
+    <button type="button" data-view="favorites"><span aria-hidden="true">♡</span><small>お気に入り</small></button>
+  </nav>
+
+  <dialog class="modal item-modal" id="itemDialog" aria-labelledby="itemDialogTitle">
+    <form class="modal-inner" id="itemForm">
+      <div class="modal-heading"><div><p class="eyebrow">ADD A PIECE TO YOUR CLOSET</p><h2 id="itemDialogTitle">服を登録する</h2></div><button class="icon-button close-modal" type="button" data-close="itemDialog" aria-label="閉じる">×</button></div>
+      <div class="upload-layout">
+        <label class="upload-drop" for="itemPhoto"><input id="itemPhoto" type="file" accept="image/jpeg,image/png,image/webp"><span class="upload-plus">＋</span><b>写真を選ぶ</b><small>JPG・PNG・WebP / 8MBまで</small><img id="photoPreview" alt="選択した服のプレビュー" hidden></label>
+        <div class="upload-side"><p>写真がなくても商品名から登録できます。AIの分析結果は保存前に編集できます。</p><label class="field-label" for="itemName">商品名 <i>必須</i></label><input id="itemName" class="field-control" maxlength="80" placeholder="例：白のリネンシャツ" required>
+          <button class="button button-outline analyze-button" id="analyzeButton" type="button">✳ <span>AIで服を分析</span></button><p class="ai-help" id="analysisMessage" aria-live="polite">AIが種類・色・柄を読み取ります。</p>
+        </div>
+      </div>
+      <div class="analysis-fields">
+        <div class="field-row"><label class="field-label field-grow" for="itemCategory">種類<select id="itemCategory" class="field-control"><option value="tops">トップス</option><option value="bottoms">ボトムス</option><option value="outerwear">アウター</option><option value="onepiece">ワンピース</option><option value="shoes">シューズ</option><option value="bag">バッグ</option><option value="accessories">小物</option></select></label><label class="field-label field-grow" for="itemPattern">柄<input id="itemPattern" class="field-control" maxlength="40" placeholder="無地"></label></div>
+        <label class="field-label" for="itemColors">色 <small>カンマ区切りで入力</small><input id="itemColors" class="field-control" maxlength="100" placeholder="アイボリー、ネイビー"></label>
+        <label class="field-label" for="itemStyleTags">スタイルタグ <small>カンマ区切りで入力</small><input id="itemStyleTags" class="field-control" maxlength="100" placeholder="ナチュラル、きれいめ"></label>
+        <fieldset class="season-field"><legend class="field-label">季節</legend><div class="season-checks"><label><input type="checkbox" name="season" value="春" checked><span>春</span></label><label><input type="checkbox" name="season" value="夏"><span>夏</span></label><label><input type="checkbox" name="season" value="秋"><span>秋</span></label><label><input type="checkbox" name="season" value="冬"><span>冬</span></label></div></fieldset>
+        <label class="field-label" for="itemDescription">メモ <small>任意</small><textarea id="itemDescription" class="field-control description-control" maxlength="180" rows="2" placeholder="素材や着心地など"></textarea></label>
+      </div>
+      <div class="modal-actions"><button class="button button-quiet" type="button" data-close="itemDialog">キャンセル</button><button class="button button-dark" id="saveItemButton" type="submit">クローゼットに登録</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal detail-modal" id="detailDialog" aria-labelledby="detailTitle"><div class="detail-inner" id="itemDetail"></div></dialog>
+  <dialog class="modal settings-modal" id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="modal-inner"><div class="modal-heading"><div><p class="eyebrow">YOUR DATA, YOUR DEVICE</p><h2 id="settingsTitle">データについて</h2></div><button class="icon-button close-modal" type="button" data-close="settingsDialog" aria-label="閉じる">×</button></div><p class="settings-copy">登録した服とお気に入りは、このブラウザに保存されます。アカウント登録は不要です。</p><div class="storage-state"><span>保存中の服</span><b id="settingsItemCount">—</b></div><div class="storage-state"><span>お気に入り</span><b id="settingsFavoriteCount">—</b></div><button class="button button-outline reset-button" type="button" id="resetDemoButton">サンプルデータに戻す</button><p class="settings-footnote">AI設定時、選んだ写真は分析のためにOpenAIへ送られます。写真の保存先はこのブラウザです。</p></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/recloset.js" defer></script>
+</body>
+</html>

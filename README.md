@@ -252,3 +252,23 @@ MIT
 3. Commit your changes
 4. Push to the branch
 5. Create a Pull Request
+
+## Re:Closet
+
+Re:Closet is available at `/recloset.html` and is also listed on the application index. Its pages and assets use separate filenames so they can live beside the quiz and Malatang game.
+
+The existing `POST /api/` endpoint handles both Re:Closet tasks and the original quiz/Malatang requests. Re:Closet selects task instructions from the appended sections in `prompt.md`:
+
+```json
+{ "task": "closet-analyze", "productName": "白のシャツ", "imageDataUrl": "data:image/jpeg;base64,..." }
+```
+
+```json
+{ "task": "outfits-generate", "context": { "occasion": "通勤", "weather": "晴れ", "temperature": 18, "style": "きれいめ" }, "items": [] }
+```
+
+The app stores clothes and saved outfits in the current browser's IndexedDB. Weather is entered manually in this MVP. Shopping compatibility, trip planning, and generated outfit imagery are follow-up features.
+
+The server reads `OPENAI_API_KEY` from `.env.local` for local use or from the deployment environment. The app does not send the key to the browser. If the key is unset, the UI uses labeled sample outfit suggestions and still allows manual clothing registration.
+
+Demo photo credits: [cottonbro studio](https://www.pexels.com/photo/flat-lay-of-clothing-and-accessories-3927390/), [Hana Brannigan](https://www.pexels.com/photo/flat-lay-of-clothes-3998646/), [Pegah Sharifi](https://www.pexels.com/photo/set-of-clothes-on-white-fabric-14577586/), [Sarah Dorweiler](https://www.pexels.com/photo/clothes-and-a-boot-on-white-surface-8408556/), [Arina Krasnikova](https://www.pexels.com/photo/flatlay-shot-of-person-in-white-button-up-shirt-and-denim-jeans-7752669/), [elena sher](https://www.pexels.com/photo/flat-lay-of-autumn-essentials-with-leaf-and-sweater-33742466/), [Hipkicks](https://www.pexels.com/photo/pair-of-sneakers-on-white-surface-6777913/), and [Mohamed Hergafi](https://www.pexels.com/photo/photo-of-a-brown-leather-bag-on-white-surface-8502477/).
