@@ -12,14 +12,13 @@
   <div class="app-layout">
     <aside class="side-nav" aria-label="メインメニュー">
       <a class="brand" href="#home" data-view="home" aria-label="Re:Closet ホーム">
-        <span class="brand-mark" aria-hidden="true">R<span>:</span></span>
         <span class="brand-word">Re:Closet<small>YOUR WARDROBE, REIMAGINED</small></span>
       </a>
       <p class="nav-caption">MENU</p>
       <nav class="nav-links">
         <button class="nav-link is-active" type="button" data-view="home"><span class="nav-icon" aria-hidden="true">⌂</span>ホーム</button>
         <button class="nav-link" type="button" data-view="closet"><span class="nav-icon" aria-hidden="true">▦</span>クローゼット</button>
-        <button class="nav-link" type="button" data-view="stylist"><span class="nav-icon" aria-hidden="true">✳</span>コーデをつくる</button>
+        <button class="nav-link" type="button" data-view="stylist"><span class="nav-icon nav-clothes-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8.2 3.5-4.1 1.7-2.3 4.6 4.1 2 1.5-2.1V21h9.2V9.7l1.5 2.1 4.1-2-2.3-4.6-4.1-1.7c-.5 1.4-1.8 2.3-3.8 2.3s-3.3-.9-3.8-2.3Z"/></svg></span>コーデをつくる</button>
         <button class="nav-link" type="button" data-view="favorites"><span class="nav-icon" aria-hidden="true">♡</span>お気に入り</button>
       </nav>
       <div class="side-note">
@@ -28,14 +27,13 @@
         <small>その悩みを、手持ちの服から。</small>
       </div>
       <button class="profile-button" id="dataSettingsButton" type="button">
-        <span class="profile-avatar">R</span><span><b>マイクローゼット</b><small id="sideItemCount">服を読み込み中</small></span><span class="more-dots">···</span>
+        <span class="profile-label"><b>マイクローゼット</b><small id="sideItemCount">服を読み込み中</small></span><span class="more-dots">···</span>
       </button>
     </aside>
 
     <div class="main-column">
       <header class="topbar">
         <a class="brand mobile-brand" href="#home" data-view="home">
-          <span class="brand-mark" aria-hidden="true">R<span>:</span></span>
           <span class="brand-word">Re:Closet</span>
         </a>
         <div class="breadcrumb"><span>MY SPACE</span><i aria-hidden="true">/</i><b id="currentSectionName">ホーム</b></div>
@@ -167,7 +165,7 @@
   <nav class="mobile-nav" aria-label="メインメニュー">
     <button type="button" data-view="home" class="is-active"><span aria-hidden="true">⌂</span><small>ホーム</small></button>
     <button type="button" data-view="closet"><span aria-hidden="true">▦</span><small>クローゼット</small></button>
-    <button type="button" data-view="stylist"><span class="nav-add-mark" aria-hidden="true">✳</span><small>コーデ</small></button>
+    <button type="button" data-view="stylist"><span class="nav-add-mark nav-clothes-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8.2 3.5-4.1 1.7-2.3 4.6 4.1 2 1.5-2.1V21h9.2V9.7l1.5 2.1 4.1-2-2.3-4.6-4.1-1.7c-.5 1.4-1.8 2.3-3.8 2.3s-3.3-.9-3.8-2.3Z"/></svg></span><small>コーデ</small></button>
     <button type="button" data-view="favorites"><span aria-hidden="true">♡</span><small>お気に入り</small></button>
   </nav>
 
